@@ -1,5 +1,5 @@
 # helm-ssm
-A low-dependency tool used to retrieves and injects secrets from AWS SSM Parameter Store.
+A low-dependency tool used to retrieve and inject secrets from AWS SSM Parameter Store.
 
 [![asciicast](https://asciinema.org/a/247712.svg)](https://asciinema.org/a/247712)
 
@@ -51,7 +51,7 @@ secrets:
 ## Limitations
 Since helm-ssm strives to be a no-dependencies tool, it is written using only shell commands, which introduces some limitations:
 
-1. You cant have `|` in the parameter value - helm-ssm uses `sed` to replace the placeholders with the value of the parameter, and uses `|` as the delimiter, which means the value of the parameter can't also have it. As far as I know, other special characters are allowed.
+1. You can't have `|` in the parameter value - helm-ssm uses `sed` to replace the placeholders with the value of the parameter, and uses `|` as the delimiter, which means the value of the parameter can't also have it. As far as I know, other special characters are allowed.
 
 ## Testing
 ```

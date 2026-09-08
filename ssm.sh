@@ -9,7 +9,7 @@ YELLOW='\033[1;33m'
 NOC='\033[0m'
 
 # Checks if a value exists in an array
-# Usage: elementIn "some_value" "${VALUES[@]}"; [[ #? -eq 0 ]] && echo "EXISTS!" || echo "DOESNT EXIST! :("
+# Usage: elementIn "some_value" "${VALUES[@]}"; [[ $? -eq 0 ]] && echo "EXISTS!" || echo "DOESNT EXIST! :("
 function elementIn () {
   local e match="$1"
   shift
@@ -94,12 +94,12 @@ do
         exit 0
         ;;
     -f|--values)
-        if [ $# -gt 1 ]; then # if we werent given just an empty '-f' option
+        if [ $# -gt 1 ]; then # if we weren't given just an empty '-f' option
             VALUE_FILES+=($2) # then add the path to the array
         fi
         ;;
     *)
-        # we go over each options, and if the option isnt a value file, we add it to the options array
+        # we go over each option, and if the option isn't a value file, we add it to the options array
         set +e # we turn off fast-fail because the check of if the array contains a value returns exit code 0 or 1 depending on the result
         elementIn "$1" "${VALUE_FILES[@]}"
         [[ $? -eq 1 ]] && OPTIONS+=($1)
@@ -112,7 +112,7 @@ done
 echo -e "${GREEN}[SSM]${NOC} Options: ${OPTIONS[@]}"
 echo -e "${GREEN}[SSM]${NOC} Value files: ${VALUE_FILES[@]}"
 
-set +e # we disable fail-dast because we want to give the user a proper error message in case we cant read the value file
+set +e # we disable fail-fast because we want to give the user a proper error message in case we can't read the value file
 MERGED_TEXT=""
 for FILEPATH in "${VALUE_FILES[@]}"; do
     echo -e "${GREEN}[SSM]${NOC} Reading ${FILEPATH}"
@@ -122,7 +122,7 @@ for FILEPATH in "${VALUE_FILES[@]}"; do
         exit 1
     fi
 
-    VALUE=$(cat ${FILEPATH} 2> /dev/null) # read the content of the values file silently (without outputing an error in case it fails)
+    VALUE=$(cat ${FILEPATH} 2> /dev/null) # read the content of the values file silently (without outputting an error in case it fails)
     EXIT_CODE=$?
 
     if [[ ${EXIT_CODE} -ne 0 ]]; then
